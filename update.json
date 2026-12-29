@@ -1,6 +1,6 @@
 {
-  "versionCode": 85,
-  "versionName": "1.1.0",
-  "downloadUrl": "https://github.com/Silver-Dragon-18/Moonfairy/releases/download/v1.1.0/Moonfairy.apk",
-  "notes": "New simpler gray icon. Check for updates now uses the Moonfairy GitHub repository."
+  "versionCode": 86,
+  "versionName": "1.2.0",
+  "downloadUrl": "https://github.com/Silver-Dragon-18/Moonfairy/releases/download/v1.2.0/Moonfairy.apk",
+  "notes": "New Moonfairy icon (no text on the icon, MOONFAIRY text on About). Skip decimal chapters toggle in the reader bottom bar. Schedule help link removed. Migrate: tap a result to migrate at once, duplicates count once, read state follows duplicates. Save/All category fixes, Always ask works, empty selection saves to Save. Category filters fixed for History, Updates and Schedule. AniLili-style home header and category chips, random manga search with content filter. 2.5 second Moonfairy launch animation."
 }
