@@ -1,6 +1,6 @@
 {
-  "versionCode": 86,
-  "versionName": "1.2.0",
-  "downloadUrl": "https://github.com/Silver-Dragon-18/Moonfairy/releases/download/v1.2.0/Moonfairy.apk",
-  "notes": "New Moonfairy icon (no text on the icon, MOONFAIRY text on About). Skip decimal chapters toggle in the reader bottom bar. Schedule help link removed. Migrate: tap a result to migrate at once, duplicates count once, read state follows duplicates. Save/All category fixes, Always ask works, empty selection saves to Save. Category filters fixed for History, Updates and Schedule. AniLili-style home header and category chips, random manga search with content filter. 2.5 second Moonfairy launch animation."
+  "versionCode": 87,
+  "versionName": "1.3.0",
+  "downloadUrl": "https://github.com/Silver-Dragon-18/Moonfairy/releases/download/v1.3.0/Moonfairy.apk",
+  "notes": "Library: search toggle icon back, random manga icon removed. Category highlight uses the theme color and auto-scrolls. Library badge counts duplicate chapters once. Duplicate read chapters are marked read on update. Updates tab removed. Fixed MOONFAIRY brand title. New animated green-glow splash and new Moonfairy app icon and logo. All tab has its own category filter. History hides filtered-out category manga. Reader progress and history save continuously. Migration: tap to migrate directly with no confirmation page, distinct unread chapter badge. Browse settings: new Hide adult content switch."
 }
