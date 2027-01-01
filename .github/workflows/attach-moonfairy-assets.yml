@@ -1,0 +1,50 @@
+name: attach-moonfairy-assets
+on:
+  workflow_dispatch:
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download and attach assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APK_PAGE: https://tmpfiles.org/wAe2eFFnb13r/moonfairy.apk
+          ZIP_PAGE: https://tmpfiles.org/woemeGFMaXHK/moonfairy-src-v1.3.0.zip
+        run: |
+          set -euo pipefail
+          dl() {
+            local page="$1" out="$2"
+            local link
+            link=$(curl -fsSL "$page" | grep -oE 'https://tmpfiles\.org/dl/[A-Za-z0-9./_-]+' | head -n1)
+            echo "Download link: $link"
+            curl -fsSL "$link" -o "$out"
+          }
+          dl "$APK_PAGE" Moonfairy.apk
+          dl "$ZIP_PAGE" Moonfairy-src-v1.3.0.zip
+          ls -l Moonfairy.apk Moonfairy-src-v1.3.0.zip
+          test "$(stat -c%s Moonfairy.apk)" -gt 90000000
+          test "$(stat -c%s Moonfairy-src-v1.3.0.zip)" -gt 5000000
+          gh release upload v1.3.0 Moonfairy.apk --repo Silver-Dragon-18/Moonfairy --clobber
+          gh release upload v1.3.0 Moonfairy-src-v1.3.0.zip --repo Silver-Dragon-18/Moonfairy --clobber
+          cat > notes.md <<'EOF'
+          Moonfairy v1.3.0 (versionCode 87).
+
+          - Kept all app features; no feature is removed for APK size (the APK can grow up to 1 GB).
+          - Library: the search toggle icon is back, and the extra right-side icon that opened a random manga is removed.
+          - Library category tabs: the highlight uses the theme color and auto-scrolls with the pager.
+          - Library chapter badge: duplicate chapters count once; only unread chapters are counted.
+          - Updates: a new duplicate of a read chapter is marked read; unread duplicates stay unread.
+          - Removed the Updates tab next to Library (Updates and Schedule stay in the Library header).
+          - Fixed MOONFAIRY brand text on the Library toolbar (no more "moon..." truncation).
+          - Removed the native loading screen; new animated green-glow splash with a dark center.
+          - New Moonfairy app icon and logo recreated from your reference image (green line-art fairy reading a book on a crescent moon, leaf wreath, stars, MOONFAIRY serif text).
+          - All tab: long-press now opens its own category filter, separate from the library filter.
+          - History: manga from a filtered-out category are now hidden after you read them.
+          - Reader: progress and history save continuously, so progress does not revert after screen lock, and read chapters show in History for all sources.
+          - Migration: tapping a manga migrates it directly without the extra check/confirmation page; migration badge shows distinct unread chapters.
+          - Browse settings: new "Hide adult content" switch in the Adult content group; hides adult/NSFW sources and tagged manga in Browse, Search and random manga.
+          EOF
+          gh release edit v1.3.0 --repo Silver-Dragon-18/Moonfairy --notes-file notes.md
